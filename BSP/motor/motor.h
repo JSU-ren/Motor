@@ -3,35 +3,15 @@
 
 #include "stm32f4xx.h"
 
-// 左电机控制引脚 - PA4, PD7 (交换IN1/IN2修正方向)
-#define MOTOR_L_IN1_PIN     GPIO_Pin_7
-#define MOTOR_L_IN1_PORT    GPIOD
-#define MOTOR_L_IN2_PIN     GPIO_Pin_4
-#define MOTOR_L_IN2_PORT    GPIOA
+// 电机控制引脚 - TIM3 (PC6/PC7/PC8/PC9)
+// 左电机: PC6(TIM3_CH1) - IN1, PC7(TIM3_CH2) - IN2
+// 右电机: PC8(TIM3_CH3) - IN1, PC9(TIM3_CH4) - IN2
 
-// 右电机控制引脚 - PB7, PD6 (交换IN1/IN2修正方向)
-#define MOTOR_R_IN1_PIN     GPIO_Pin_6
-#define MOTOR_R_IN1_PORT    GPIOD
-#define MOTOR_R_IN2_PIN     GPIO_Pin_7
-#define MOTOR_R_IN2_PORT    GPIOB
-
-// 软件PWM参数
-#define PWM_PERIOD          100     // PWM周期(us为单位的循环次数)
-
-// 左电机控制宏
-#define MOTOR_L_IN1_HIGH()  GPIO_SetBits(MOTOR_L_IN1_PORT, MOTOR_L_IN1_PIN)
-#define MOTOR_L_IN1_LOW()   GPIO_ResetBits(MOTOR_L_IN1_PORT, MOTOR_L_IN1_PIN)
-#define MOTOR_L_IN2_HIGH()  GPIO_SetBits(MOTOR_L_IN2_PORT, MOTOR_L_IN2_PIN)
-#define MOTOR_L_IN2_LOW()   GPIO_ResetBits(MOTOR_L_IN2_PORT, MOTOR_L_IN2_PIN)
-
-// 右电机控制宏
-#define MOTOR_R_IN1_HIGH()  GPIO_SetBits(MOTOR_R_IN1_PORT, MOTOR_R_IN1_PIN)
-#define MOTOR_R_IN1_LOW()   GPIO_ResetBits(MOTOR_R_IN1_PORT, MOTOR_R_IN1_PIN)
-#define MOTOR_R_IN2_HIGH()  GPIO_SetBits(MOTOR_R_IN2_PORT, MOTOR_R_IN2_PIN)
-#define MOTOR_R_IN2_LOW()   GPIO_ResetBits(MOTOR_R_IN2_PORT, MOTOR_R_IN2_PIN)
+// PWM参数
+#define MOTOR_PWM_PERIOD    1000    // PWM周期，频率 = 84MHz / 84 / 1000 = 1kHz
 
 /**
- * @brief  初始化电机GPIO
+ * @brief  初始化电机(TIM3 PWM)
  */
 void Motor_Init(void);
 
@@ -46,12 +26,6 @@ void Motor_Left_SetSpeed(int8_t speed);
  * @param  speed: -100~100, 正数前进, 负数后退, 0停止
  */
 void Motor_Right_SetSpeed(int8_t speed);
-
-/**
- * @brief  软件PWM驱动一个周期
- * @note   需要在主循环中持续调用
- */
-void Motor_PWM_Run(void);
 
 /**
  * @brief  小车前进
@@ -83,4 +57,3 @@ void Car_Turn_Right(uint8_t speed);
 void Car_Stop(void);
 
 #endif /* __MOTOR_H */
-

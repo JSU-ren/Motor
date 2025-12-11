@@ -2,19 +2,35 @@
 #include "bsp_delay.h"
 #include "led.h"
 #include "motor.h"
-//PA8 DCMI__XCLK
-//PG9 DCMI_PWDN
+#include "redray.h"
 
 int main(void)
 {
-    Delay_Init();         // 初始化延时
-    LED_Init();           // 初始化LED
-    Motor_Init();         // 初始化电机
+    uint8_t left, right;
 
-    Car_Forward(100);     // 100%速度前进
+    Delay_Init();
+    LED_Init();
+    Motor_Init();
+    Redray_Init();
 
     while(1)
     {
-        Motor_PWM_Run();  // 软件PWM驱动，必须持续调用
+        left = Redray_Left_Read();
+        right = Redray_Right_Read();
+
+        if (left == 0 && right == 0) {
+            Car_Backward(1);
+            Delayms(10);
+            Car_Turn_Right(1);
+            Delayms(30);
+        } else if (left == 0&& right == 1) {
+            Car_Turn_Right(1);
+        } else if (right == 0&& left == 1) {
+            Car_Turn_Left(1);
+        } else {
+            Car_Forward(1);
+        }
+
+        Delayms(30);
     }
 }
