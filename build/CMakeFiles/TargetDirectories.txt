@@ -1,0 +1,5 @@
+D:/Download/QQ/STM32F4/A4_STM32F4xxVsCodeMotor/build/CMakeFiles/STM32F407_Template.elf.dir
+D:/Download/QQ/STM32F4/A4_STM32F4xxVsCodeMotor/build/CMakeFiles/flash.dir
+D:/Download/QQ/STM32F4/A4_STM32F4xxVsCodeMotor/build/CMakeFiles/debug.dir
+D:/Download/QQ/STM32F4/A4_STM32F4xxVsCodeMotor/build/CMakeFiles/edit_cache.dir
+D:/Download/QQ/STM32F4/A4_STM32F4xxVsCodeMotor/build/CMakeFiles/rebuild_cache.dir
